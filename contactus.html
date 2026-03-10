@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Stackly Teams</title>
+
+    <!-- Stackly Teams Fluent Design Clone CSS -->
+    <link rel="stylesheet" href="landing-style.css">
+
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet" />
+
+    <style>
+        /* Specific Styles for Contact Page Additions */
+
+        /* Contact Hero */
+        .contact-hero {
+            background: linear-gradient(135deg, var(--clr-primary) 0%, #3e4198 100%);
+            padding: 160px 0 100px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+            transform: rotate(-30deg);
+            pointer-events: none;
+        }
+
+        /* Support Methods Grid */
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: -60px;
+            /* Overlap with hero */
+            position: relative;
+            z-index: 10;
+        }
+
+        .method-card {
+            background: var(--clr-bg-main);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--clr-border);
+            text-align: center;
+            transition: transform var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .method-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .method-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .method-icon span {
+            font-size: 40px;
+        }
+
+        /* Split Contact Form */
+        .contact-form-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 64px;
+            background: var(--clr-bg-alt);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--clr-border);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info-panel {
+            background: linear-gradient(135deg, #1a1a2e 0%, #3e4198 100%) !important;
+            color: #ffffff !important;
+            padding: 64px 48px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100%;
+        }
+
+        .contact-info-panel h2,
+        .contact-info-panel h4,
+        .contact-info-panel .material-symbols-outlined {
+            color: #ffffff !important;
+        }
+
+        .contact-form-panel {
+            padding: 64px 48px 64px 0;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--clr-text-main);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--clr-bg-main);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--clr-accent);
+            box-shadow: 0 0 0 3px rgba(91, 95, 199, 0.2);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* FAQ Accordion */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--clr-border);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            background: var(--clr-bg-main);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--clr-text-main);
+            transition: background var(--transition-fast);
+        }
+
+        .faq-question:hover {
+            background: var(--clr-bg-alt);
+        }
+
+        .faq-question span.material-symbols-outlined {
+            transition: transform var(--transition-normal);
+            color: var(--clr-accent);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+            background: var(--clr-bg-alt);
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 24px;
+            color: var(--clr-text-secondary);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-question span.material-symbols-outlined {
+            transform: rotate(180deg);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            /* Arbitrary large number */
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        @media (max-width: 1024px) {
+            .contact-form-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-panel {
+                padding: 48px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .methods-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                margin-top: -40px;
+            }
+        }
+
+        .btn-outline.btn-support-help {
+            border-color: #2e7d32;
+            color: #2e7d32;
+            background: transparent;
+        }
+
+        .btn-outline.btn-support-help:hover {
+            background: #2e7d32;
+            color: #fff;
+        }
+
+        .btn-outline.btn-support-press {
+            border-color: #ed8c00;
+            color: #ed8c00;
+            background: transparent;
+        }
+
+        .btn-outline.btn-support-press:hover {
+            background: #ed8c00;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. Global Header -->
+    <header class="global-header">
+        <div class="container header-container">
+
+            <div class="header-left">
+                <!-- Logo -->
+                <a href="index.html" class="logo-container">
+                    <img src="assets/stacklylogo.webp" alt="Stackly Logo" style="object-fit: contain;">
+                </a>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav">
+                <div class="nav-dropdown">
+                    <a href="index.html" class="dropdown-trigger">Home ▼</a>
+                    <div class="dropdown-content">
+                        <a href="index.html">Home 1</a>
+                        <a href="home2.html">Home 2</a>
+                    </div>
+                </div>
+                <a href="service.html">Service</a>
+                <a href="aboutus.html">About</a>
+                <a href="blog.html">Blog</a>
+                <a href="product.html">Product</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="contactus.html" class="active" style="color: var(--clr-primary); font-weight: 600;">Contact
+                    Us</a>
+            </nav>
+
+            <div class="header-right">
+                <a href="404home1.html" class="btn btn-outline">Download Teams</a>
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-nav-links">
+            <div class="nav-dropdown">
+                <a href="#" class="dropdown-trigger">Home ▼</a>
+                <div class="dropdown-content">
+                    <a href="index.html">Home 1</a>
+                    <a href="home2.html">Home 2</a>
+                </div>
+            </div>
+            <a href="service.html">Service</a>
+            <a href="aboutus.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="product.html">Product</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="contactus.html" class="active">Contact Us</a>
+        </nav>
+        <div class="mobile-nav-actions">
+            <a href="404home1.html" class="btn btn-outline">Download Teams</a>
+            <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+    </div>
+
+    <!-- Section 1: Contact Hero -->
+    <section class="contact-hero scroll-section" id="hero"
+        style="background: url('assets/contact_hero_premium.webp') no-repeat center center/cover; padding: 200px 0 150px;">
+        <div class="container slide-up-element">
+            <div class="glass-card"
+                style="display: inline-block; padding: 48px; border-radius: 24px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); max-width: 800px; text-align: left;">
+                <h1 style="color: #fff; margin-bottom: 24px; font-weight: 800; font-size: 3.5rem; line-height: 1.1;">
+                    We're here to help <br><span style="color: var(--clr-accent);">your team grow.</span></h1>
+                <p style="font-size: 1.25rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 32px; line-height: 1.6;">
+                    Whether you have pricing questions, need technical support, or want to explore enterprise solutions,
+                    our global team of workspace architects is ready to help you thrive.
+                </p>
+                <div class="hero-actions" style="display: flex; gap: 16px; justify-content: flex-start;">
+                    <a href="404home1.html" class="btn btn-primary" style="padding: 14px 32px; border-radius: 8px;">Talk
+                        to Sales</a>
+                    <a href="404home1.html" class="btn btn-outline"
+                        style="padding: 14px 32px; border-radius: 8px; color: #fff; border-color: #fff;">Connect with
+                        us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Contact Methods Grid -->
+    <section class="methods-section scroll-section" id="methods" style="margin-bottom: 120px;">
+        <div class="container">
+            <div class="methods-grid slide-up-element delay-1">
+                <!-- Sales -->
+                <div class="method-card">
+                    <div class="method-icon" style="background: rgba(91, 95, 199, 0.1); color: var(--clr-accent);">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                    </div>
+                    <h3 style="margin-bottom: 12px; font-size: 1.5rem; font-weight: 700;">Sales Inquiry</h3>
+                    <p style="color: var(--clr-text-secondary); margin-bottom: 24px; flex: 1; line-height: 1.5;">Ready
+                        to scale? Explore our business and enterprise plans tailored for high-performance teams.</p>
+                    <a href="404home1.html" class="btn btn-primary" style="width: 100%;">Talk to Sales</a>
+                </div>
+
+                <!-- Support -->
+                <div class="method-card">
+                    <div class="method-icon" style="background: #e8f5e9; color: #2e7d32;">
+                        <span class="material-symbols-outlined">support_agent</span>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 12px; font-weight: 700;">Technical Support</h3>
+                    <p style="color: var(--clr-text-secondary); margin-bottom: 24px; flex: 1; line-height: 1.5;">
+                        Encountering an issue? Access our 24/7 help center or open a priority ticket.</p>
+                    <a href="404home1.html" class="btn btn-outline btn-support-help" style="width: 100%;">Get Help</a>
+                </div>
+
+                <!-- Press -->
+                <div class="method-card">
+                    <div class="method-icon" style="background: #fff3e0; color: #ed8c00;">
+                        <span class="material-symbols-outlined">campaign</span>
+                    </div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 12px; font-weight: 700;">Press & Partners</h3>
+                    <p style="color: var(--clr-text-secondary); margin-bottom: 24px; flex: 1; line-height: 1.5;">For
+                        media inquiries, brand assets, or partnership opportunities across our ecosystem.</p>
+                    <a href="404home1.html" class="btn btn-outline btn-support-press" style="width: 100%;">Connect with
+                        us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Premium Contact Form Layout -->
+    <section class="form-section section-padding scroll-section" id="form-section"
+        style="background-color: var(--clr-bg-main); padding-top: 0;">
+        <div class="container">
+            <div class="contact-form-layout slide-up-element" style="border: none; box-shadow: var(--shadow-xl);">
+                <!-- Left Panel (Info/Image) -->
+                <div class="contact-info-panel slide-up-element">
+                    <h2 style="font-size: 2.75rem; margin-bottom: 32px; font-weight: 800; line-height: 1.2;">
+                        Let's build
+                        your <br>perfect workspace.</h2>
+                    <p style="font-size: 1.15rem; color: rgba(255,255,255,0.8); margin-bottom: 48px; line-height: 1.7;">
+                        Fill out the details on the right and our team will get in touch with you to discuss your
+                        specific needs and goals.
+                    </p>
+
+                    <div style="display: flex; flex-direction: column; gap: 32px;">
+                        <div style="display: flex; gap: 20px; align-items: flex-start;">
+                            <div
+                                style="background: rgba(255,255,255,0.1); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <span class="material-symbols-outlined" style="font-size: 28px;">location_on</span>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 700; margin-bottom: 4px; font-size: 1.2rem;">Our
+                                    Global HQ
+                                </h4>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 1rem;">123 Innovation Drive,
+                                    <br>Silicon Valley, CA 94025
+                                </p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 20px; align-items: flex-start;">
+                            <div
+                                style="background: rgba(255,255,255,0.1); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <span class="material-symbols-outlined" style="font-size: 28px;">mail</span>
+                            </div>
+                            <div>
+                                <h4 style="font-weight: 700; margin-bottom: 4px; font-size: 1.2rem;">Drop
+                                    us a line
+                                </h4>
+                                <p style="color: rgba(255,255,255,0.8); font-size: 1rem;">
+                                    hello@stackly.com<br>support@stackly.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 64px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 32px;">
+                        <p style="font-style: italic; color: rgba(255,255,255,0.6); font-size: 0.95rem;">"Stackly has
+                            revolutionized how our distributed teams stay in sync. Highly recommended for any growing
+                            organization."</p>
+                        <p style="margin-top: 12px; font-weight: 700; font-size: 1rem;">— Elena Rodriguez,
+                            CTO at
+                            FinStream</p>
+                    </div>
+                </div>
+
+                <!-- Right Panel (Form) -->
+                <div class="contact-form-panel" style="padding-left: 64px;">
+                    <div style="max-width: 500px;">
+                        <h3 style="font-size: 2rem; margin-bottom: 12px; font-weight: 800;">Send us a message</h3>
+                        <p style="color: var(--clr-text-secondary); margin-bottom: 40px;">Professional support for your
+                            professional goals.</p>
+
+                        <form id="sales-form" action="404home1.html">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                <div class="form-group">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-input" placeholder="e.g. John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-input" placeholder="e.g. Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Work Email</label>
+                                <input type="email" class="form-input" placeholder="name@company.com" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Company Size</label>
+                                <select class="form-input" required>
+                                    <option value="" disabled selected>Select an option...</option>
+                                    <option value="1-50">1 - 50 employees</option>
+                                    <option value="51-500">51 - 500 employees</option>
+                                    <option value="501+">501+ employees (Enterprise)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Your Message</label>
+                                <textarea class="form-input" rows="5"
+                                    placeholder="How can our architects help simplify your workflow?" required
+                                    style="height: auto;"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary"
+                                style="width: 100%; padding: 20px; font-size: 1.1rem; border-radius: 12px; font-weight: 700; box-shadow: 0 8px 24px rgba(91, 95, 199, 0.3);">Submit
+                                Message</button>
+
+                            <p
+                                style="text-align: center; margin-top: 24px; color: var(--clr-text-secondary); font-size: 0.85rem;">
+                                We'll never share your email with anyone else. <br>See our <a href="404home1.html"
+                                    style="color: var(--clr-accent); text-decoration: none; font-weight: 600;">Privacy
+                                    Policy</a>.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Support FAQs -->
+    <section class="faq-section section-padding scroll-section" id="faq" style="background-color: var(--clr-bg-alt);">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="subtitle text-center" style="max-width: 600px; margin: 0 auto 48px;">Quick answers to common
+                questions about accounts, billing, and migrations.</p>
+
+            <div class="faq-container slide-up-element">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How long does an enterprise migration typically take?
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <br>
+                            Depending on your organization's size and current infrastructure, a full migration to Teams
+                            can take anywhere from 2 weeks for small businesses to 3-6 months for global enterprises.
+                            Our onboarding specialists create a step-by-step roadmap to ensure zero downtime during the
+                            transition.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I test Teams with my organization before committing?
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <br>
+                            Yes. We offer fully functional 30-day proof-of-concept trials. Our Sales Engineers will help
+                            set up your test tenant, integrate your Active Directory, and provide training for your
+                            pilot group to evaluate the platform.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What security compliance standards do you meet?
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <br>
+                            Stackly Teams is built upon the M365 enterprise-grade cloud, meaning it inherently meets
+                            high compliance standards including HIPAA, FedRAMP, SOC 1/2, and GDPR. All data is encrypted
+                            both in transit and at rest.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Do I need separate licenses to conduct webinars?
+                        <span class="material-symbols-outlined">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <br>
+                            Basic Teams licensing includes meetings up to 300 participants. If you wish to host
+                            large-scale webinars or live events (up to 10,000 global attendees with Q&A capabilities),
+                            you will need the Teams Premium add-on or a specific E3/E5 enterprise license.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="global-footer">
+        <div class="container">
+            <div class="footer-links-grid">
+
+                <!-- Logo Top Left of Grid -->
+                <div class="footer-column" style="grid-column: 1 / -1; margin-bottom: 24px;">
+                    <a href="index.html" class="footer-logo"
+                        style="display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.25rem; color: var(--clr-text-main); text-decoration: none;">
+                        <img src="assets/stacklylogo.webp" alt="Stackly Logo"
+                            style="height: 44px; object-fit: contain;">
+                    </a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>What's new</h4>
+                    <ul>
+                        <li><a href="404home1.html">Surface Pro</a></li>
+                        <li><a href="404home1.html">Surface Laptop</a></li>
+                        <li><a href="404home1.html">Stackly Copilot</a></li>
+                        <li><a href="404home1.html">Stackly 365</a></li>
+                        <li><a href="404home1.html">Explore Stackly products</a></li>
+                        <li><a href="404home1.html">Windows 11 apps</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="home2.html">Home 2</a></li>
+                        <li><a href="service.html">Service</a></li>
+                        <li><a href="aboutus.html">About</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="product.html">Product</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="404home1.html">Download Teams</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Education</h4>
+                    <ul>
+                        <li><a href="404home1.html">Stackly in education</a></li>
+                        <li><a href="404home1.html">Devices for education</a></li>
+                        <li><a href="404home1.html">Stackly Teams for Education</a></li>
+                        <li><a href="404home1.html">Stackly 365 Education</a></li>
+                        <li><a href="404home1.html">Office Education</a></li>
+                        <li><a href="404home1.html">Educator training and development</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Business</h4>
+                    <ul>
+                        <li><a href="404home1.html">Stackly Cloud</a></li>
+                        <li><a href="404home1.html">Stackly Security</a></li>
+                        <li><a href="404home1.html">Azure</a></li>
+                        <li><a href="404home1.html">Dynamics 365</a></li>
+                        <li><a href="404home1.html">Stackly 365</a></li>
+                        <li><a href="404home1.html">Stackly Advertising</a></li>
+                        <li><a href="404home1.html">Stackly Industry</a></li>
+                        <li><a href="404home1.html">Stackly Teams</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="aboutus.html">Careers</a></li>
+                        <li><a href="aboutus.html">About Stackly</a></li>
+                        <li><a href="404home1.html">Company news</a></li>
+                        <li><a href="404home1.html">Privacy at Stackly</a></li>
+                        <li><a href="404home1.html">Investors</a></li>
+                        <li><a href="404home1.html">Security</a></li>
+                        <li><a href="404home1.html">Sustainability</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-locale">
+                    <span class="material-symbols-outlined">public</span>
+                    <a href="404home1.html">English (United States)</a>
+                </div>
+
+                <div class="footer-legal">
+                    <a href="contactus.html">Contact Stackly</a>
+                    <a href="404home1.html">Privacy</a>
+                    <a href="404home1.html">Terms of use</a>
+                    <a href="404home1.html">Trademarks</a>
+                    <a href="404home1.html">About our ads</a>
+                    <span>&copy; 2026 Stackly</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript for scroll animations -->
+    <script src="landing-script.js"></script>
+    <script>
+        // Ensure nav toggle works on mobile
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const desktopNav = document.querySelector('.desktop-nav');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                desktopNav.classList.toggle('active');
+            });
+        }
+
+        // Form Submission Logic
+        // Handled by HTML5 action="404home1.html" and "required" attributes.
+        // The browser will block redirection if fields are empty.
+
+        // FAQ Accordion Logic
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                // Toggle active class on the parent .faq-item
+                const item = question.parentNode;
+                const isActive = item.classList.contains('active');
+
+                // Close all others (optional accordion style)
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+
+                // If it wasn't active, open it
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
